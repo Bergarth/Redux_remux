@@ -5,47 +5,31 @@ class GenesisReduxApplication : public juce::JUCEApplication
 {
 public:
     GenesisReduxApplication() {}
+    const juce::String getApplicationName() override { return "Genesis Redux"; }
+    const juce::String getApplicationVersion() override { return "1.0.0"; }
+    bool moreThanOneInstanceAllowed() override { return true; }
 
-    const juce::String getApplicationName() override       { return "Genesis Redux"; }
-    const juce::String getApplicationVersion() override    { return "1.0.0"; }
-    bool moreThanOneInstanceAllowed() override             { return true; }
-
-    void initialise(const juce::String& commandLine) override
+    void initialise(const juce::String&) override
     {
-        juce::ignoreUnused(commandLine);
         mainWindow = std::make_unique<MainWindow>(getApplicationName());
     }
 
-    void shutdown() override
-    {
-        mainWindow = nullptr;
-    }
-
-    void systemRequestedQuit() override
-    {
-        quit();
-    }
-
-    void anotherInstanceStarted(const juce::String& commandLine) override
-    {
-        juce::ignoreUnused(commandLine);
-    }
+    void shutdown() override { mainWindow = nullptr; }
+    void systemRequestedQuit() override { quit(); }
 
     class MainWindow : public juce::DocumentWindow
     {
     public:
         MainWindow(juce::String name)
-            : DocumentWindow(name,
+            : DocumentWindow(name + " v1.0.0",
                             juce::Colour(0xFF0D1117),
                             DocumentWindow::allButtons)
         {
             setUsingNativeTitleBar(true);
             setContentOwned(new MainComponent(), true);
-
             setResizable(true, true);
-            setResizeLimits(800, 600, 3840, 2160);
-            centreWithSize(1200, 800);
-
+            setResizeLimits(1200, 700, 3840, 2160);
+            centreWithSize(1500, 900);
             setVisible(true);
         }
 
